@@ -1,8 +1,5 @@
-variable "rgs" {}
-resource "azurerm_resource_group" "rgs" {
-  for_each = var.rgs  
+resource "azurerm_resource_group" "projectRG" {
+  for_each = var.Rg
   name     = each.value.name
   location = each.value.location
-  
 }
-

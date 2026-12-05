@@ -1,6 +1,8 @@
-variable "rgs" {}
+variable "Rg" {}
+variable "vnet" {}
 variable "subnet" {}
-variable "Vnet" {}
+variable "nsg" {}
 variable "nic" {}
-variable "vm" {}
 variable "pip" {}
+variable "vm" {}
+variable "storage" {}
