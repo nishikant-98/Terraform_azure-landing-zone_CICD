@@ -1,7 +1,8 @@
 resource "azurerm_public_ip" "IP" {
-  name                = var.pip.name
-  resource_group_name = azurerm_resource_group.Rg.name
-  location            = azurerm_resource_group.Rg.location
+  for_each = var.pip
+  name                = each.value.name
+  resource_group_name = each.value.resource_group_name
+  location            = each.value.location
   allocation_method   = "Static"
 
   tags = {

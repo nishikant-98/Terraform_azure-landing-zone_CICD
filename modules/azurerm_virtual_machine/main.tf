@@ -1,11 +1,12 @@
 resource "azurerm_linux_virtual_machine" "appVM" {
-  name                = "Linux-machine"
-  resource_group_name = azurerm_resource_group.projectRG.name
-  location            = azurerm_resource_group.projectRG.location
+  for_each = var.vm
+  name                = each.value.name
+  resource_group_name = each.value.resource_group_name
+  location            = each.value.location
   size                = "Standard_D4_v5"
   admin_username      = "adminuser"
   network_interface_ids = [
-    azurerm_network_interface.example.id,
+    data.azurerm_network_interface.nic[each.key].id
 ]
 
   os_disk {
@@ -18,4 +19,9 @@ resource "azurerm_linux_virtual_machine" "appVM" {
     sku       = "22_04-lts-gen2"
     version   = "latest"
   }
+}
+data "azurerm_network_interface" "nic" {
+  for_each = var.vm
+  name                 = each.value.nic_name
+  resource_group_name  = each.value.resource_group_name
 }

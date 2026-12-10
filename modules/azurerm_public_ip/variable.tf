@@ -1,1 +1,1 @@
-variable "public_ip" {}
+variable "pip" {}
