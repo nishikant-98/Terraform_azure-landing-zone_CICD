@@ -14,12 +14,16 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v2.8.0
+      
     - name: Azure Login
-      uses: Azure/login@v3.0.2
+      uses: Azure/login@v3.0.2 
       with:
         client-id: ${{ secrets.CLIENT_ID}}
         tenant-id: ${{ secrets.TENANT_ID}}
         subscription-id: ${{ secrets.SUBSCRIPTION_ID}}
+    - name: Terraform installer
+
+      uses: autero1/action-terraform@v3.0.1  
     - name: initiatizing the terraform modules backend providers
       run: terraform init
     - run: terraform validate
