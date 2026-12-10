@@ -11,6 +11,9 @@ jobs:
 
   terraformplan:
     runs-on: ubuntu-latest
+  defaults:
+      run:
+        working-directory: ./enviroments/dev
     steps:
     - name: Checkout
       uses: actions/checkout@v2.8.0
