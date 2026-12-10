@@ -24,6 +24,8 @@ jobs:
     - name: Terraform installer
 
       uses: autero1/action-terraform@v3.0.1  
+      with:
+        terraform-version: latest
     - name: initiatizing the terraform modules backend providers
       run: terraform init
     - run: terraform validate
