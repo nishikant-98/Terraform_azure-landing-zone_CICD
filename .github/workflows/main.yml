@@ -1,0 +1,28 @@
+name: Terraform_azure-landing-zone_CICD
+
+on:
+  workflow_dispatch: 
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+
+  terraformplan:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v2.8.0
+    - name: Azure Login
+      uses: Azure/login@v3.0.2
+      with:
+        client-id: ${{ secrets.CLIENT_ID}}
+        tenant-id: ${{ secrets.TENANT_ID}}
+        subscription-id: ${{ secrets.SUBSCRIPTION_ID}}
+    - name: initiatizing the terraform modules backend providers
+      run: terraform init
+    - run: terraform validate
+    - run: terraform plan
+      
+      
